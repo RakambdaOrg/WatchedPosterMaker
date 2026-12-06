@@ -67,3 +67,8 @@ ktor {
         )
     }
 }
+
+// Jib scans the classes to find the main class otherwise, and its ASM does not read Java 27 class files yet
+extensions.configure<com.google.cloud.tools.jib.gradle.JibExtension>("jib") {
+    container.mainClass = application.mainClass.get()
+}
