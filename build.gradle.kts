@@ -35,14 +35,14 @@ dependencies {
 
 kotlin {
     compilerOptions {
-        freeCompilerArgs.addAll("-Xjsr305=strict", "-Xannotation-default-target=param-property")
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_26
+        freeCompilerArgs.add("-Xjsr305=strict")
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_27
     }
 }
 
 tasks.withType<JavaCompile> {
-    sourceCompatibility = "26"
-    targetCompatibility = "26"
+    sourceCompatibility = "27"
+    targetCompatibility = "27"
 }
 
 tasks.withType<Test> {
@@ -55,7 +55,7 @@ application {
 
 ktor {
     docker {
-        jreVersion.set(JavaVersion.VERSION_26)
+        jreVersion.set(JavaVersion.VERSION_27)
         imageTag.set(providers.gradleProperty("ktor.docker.tag").orElse("latest"))
         externalRegistry.set(
             io.ktor.plugin.features.DockerImageRegistry.externalRegistry(
