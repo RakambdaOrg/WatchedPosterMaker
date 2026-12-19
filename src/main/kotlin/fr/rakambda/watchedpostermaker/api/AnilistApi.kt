@@ -1,9 +1,9 @@
 package fr.rakambda.watchedpostermaker.api
 
-import com.fasterxml.jackson.core.JsonParser
-import com.fasterxml.jackson.core.StreamReadFeature
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize
+import tools.jackson.core.JsonParser
+import tools.jackson.core.StreamReadFeature
+import tools.jackson.databind.DeserializationFeature
+import tools.jackson.databind.annotation.JsonDeserialize
 import fr.rakambda.watchedpostermaker.AppConfiguration
 import fr.rakambda.watchedpostermaker.util.GraphQlUtils
 import fr.rakambda.watchedpostermaker.util.JacksonUtils
@@ -18,7 +18,7 @@ import io.ktor.client.plugins.logging.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
-import io.ktor.serialization.jackson.*
+import io.ktor.serialization.jackson3.*
 import java.time.Instant
 import java.time.ZoneOffset.UTC
 import java.time.ZonedDateTime
@@ -35,7 +35,7 @@ object AnilistApi {
         install(ContentNegotiation) {
             jackson {
                 disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                enable(JsonParser.Feature.INCLUDE_SOURCE_IN_LOCATION)
+                enable(StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION)
             }
         }
         install(DefaultRequest) {
