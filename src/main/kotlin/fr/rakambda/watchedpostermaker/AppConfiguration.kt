@@ -1,9 +1,8 @@
 package fr.rakambda.watchedpostermaker
 
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import tools.jackson.dataformat.yaml.YAMLMapper
+import tools.jackson.module.kotlin.KotlinModule
 import java.io.File
 
 data class AppConfiguration(
@@ -16,7 +15,7 @@ data class AppConfiguration(
         val instance by lazy { read(File(System.getProperty("fr.rakambda.configLocation") ?: "config.yaml")) }
 
         private fun read(file: File): AppConfiguration {
-            val mapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
+            val mapper = YAMLMapper.builder().addModule(KotlinModule.Builder().build()).build()
             return mapper.readerFor(AppConfiguration::class.java).readValue(file)
         }
     }

@@ -1,7 +1,7 @@
 package fr.rakambda.watchedpostermaker.api.trakt
 
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.DeserializationFeature
+import tools.jackson.databind.DeserializationFeature
 import fr.rakambda.watchedpostermaker.AppConfiguration
 import fr.rakambda.watchedpostermaker.api.TraktApi.TraktApiException
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -11,7 +11,7 @@ import io.ktor.client.plugins.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.request.*
 import io.ktor.http.*
-import io.ktor.serialization.jackson.*
+import io.ktor.serialization.jackson3.*
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.selectAll

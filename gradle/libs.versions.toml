@@ -1,5 +1,5 @@
 [versions]
-jacksonVersion = "2.23.0"
+jacksonVersion = "3.3.1"
 dotenvVersion = "6.5.1"
 log4j2-version = "2.26.1"
 kotlinLoggingVersion = "8.0.7"
@@ -8,9 +8,9 @@ mariadbVersion = "4.0.0"
 sqliteVersion = "3.55.0.0"
 
 [libraries]
-jacksonBom = { group = "com.fasterxml.jackson", name = "jackson-bom", version.ref = "jacksonVersion"}
-jacksonKotlin = { group = "com.fasterxml.jackson.module", name = "jackson-module-kotlin" }
-jacksonYaml = { group = "com.fasterxml.jackson.dataformat", name = "jackson-dataformat-yaml" }
+jacksonBom = { group = "tools.jackson", name = "jackson-bom", version.ref = "jacksonVersion"}
+jacksonKotlin = { group = "tools.jackson.module", name = "jackson-module-kotlin" }
+jacksonYaml = { group = "tools.jackson.dataformat", name = "jackson-dataformat-yaml" }
 dotenvKotlin = { group = "io.github.cdimascio", name = "dotenv-kotlin", version.ref = "dotenvVersion" }
 kotlinLogging = { group = "io.github.oshai", name = "kotlin-logging-jvm", version.ref = "kotlinLoggingVersion" }
 log4j2Bom = { group = "org.apache.logging.log4j", name = "log4j-bom", version.ref = "log4j2-version"}
