@@ -1,6 +1,6 @@
 [versions]
 jacksonVersion = "3.3.1"
-dotenvVersion = "6.5.1"
+dotenvVersion = "6.6.0"
 log4j2-version = "2.26.1"
 kotlinLoggingVersion = "8.0.7"
 exposedVersion = "1.6.2"
